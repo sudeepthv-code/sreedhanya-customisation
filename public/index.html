@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sreedhanya AI — Smart Home Customisation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:         #06091a;
+      --bg-2:       #0b0e1f;
+      --bg-card:    #0e1225;
+      --gold:       #c8a84b;
+      --gold-light: #e2c97a;
+      --gold-muted: rgba(200,168,75,0.12);
+      --gold-border:rgba(200,168,75,0.18);
+      --text:       #f0ede8;
+      --text-muted: #8b8fa8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(6,9,26,0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gold-border);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 0.8rem 3rem; }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.85rem;
+    }
+    .nav-logo img {
+      height: 34px; width: auto; object-fit: contain;
+      filter: brightness(1.1);
+    }
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 500;
+      color: var(--gold); letter-spacing: 0.06em;
+    }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-pill {
+      font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted);
+      border: 1px solid var(--gold-border);
+      padding: 0.3rem 0.9rem; border-radius: 2rem;
+    }
+    @media(max-width:768px){
+      nav{padding:1rem 1.25rem;}
+      .nav-links{display:none;}
+      .nav-pill{display:none;}
+    }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 9rem 2rem 5rem;
+    }
+
+    /* animated background */
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: 0.14;
+      animation: orb-pulse 9s ease-in-out infinite;
+    }
+    .orb-1 { width:700px;height:700px; background:radial-gradient(circle,#3a5fa5,transparent); top:-250px;right:-180px; animation-delay:0s; }
+    .orb-2 { width:550px;height:550px; background:radial-gradient(circle,#c8a84b,transparent); bottom:-200px;left:-150px; animation-delay:3.5s; }
+    .orb-3 { width:420px;height:420px; background:radial-gradient(circle,#6b4fa0,transparent); top:38%;left:42%; animation-delay:7s; }
+    @keyframes orb-pulse {
+      0%,100%{ transform:scale(1);   opacity:0.14; }
+      50%    { transform:scale(1.12);opacity:0.22; }
+    }
+    .hero-grid {
+      position:absolute;inset:0;
+      background-image:
+        linear-gradient(rgba(200,168,75,0.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(200,168,75,0.03) 1px,transparent 1px);
+      background-size:64px 64px;
+    }
+
+    .hero-content {
+      position:relative; z-index:1;
+      text-align:center; max-width:920px;
+    }
+    .hero-tag {
+      display:inline-block;
+      font-size:0.65rem; letter-spacing:0.32em;
+      text-transform:uppercase; color:var(--gold);
+      border:1px solid rgba(200,168,75,0.35);
+      padding:0.45rem 1.6rem; border-radius:2rem;
+      margin-bottom:2.2rem;
+    }
+    h1.hero-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3.2rem,8.5vw,6.8rem);
+      font-weight:300; line-height:1.06;
+      margin-bottom:2rem; color:var(--text);
+    }
+    h1.hero-title em {
+      font-style:italic; color:var(--gold);
+    }
+    .hero-sub {
+      font-size:0.98rem; color:var(--text-muted);
+      max-width:580px; margin:0 auto 3.5rem;
+      line-height:1.85; font-weight:300;
+    }
+
+    .hero-stats {
+      display:flex; justify-content:center;
+      gap:3.5rem; flex-wrap:wrap; margin-top:3rem;
+    }
+    .stat-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.8rem; font-weight:400;
+      color:var(--gold); display:block; line-height:1;
+    }
+    .stat-lbl {
+      font-size:0.65rem; letter-spacing:0.18em;
+      text-transform:uppercase; color:var(--text-muted);
+      margin-top:0.4rem; display:block;
+    }
+
+    .scroll-hint {
+      position:absolute; bottom:2.5rem; left:50%;
+      transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+      color:var(--text-muted); font-size:0.6rem;
+      letter-spacing:0.22em; text-transform:uppercase;
+      animation:hint-bounce 2.2s infinite;
+    }
+    .scroll-hint-line {
+      width:1px; height:44px;
+      background:linear-gradient(to bottom,var(--gold),transparent);
+    }
+    @keyframes hint-bounce {
+      0%,100%{transform:translateX(-50%) translateY(0);}
+      50%    {transform:translateX(-50%) translateY(9px);}
+    }
+
+    /* ── SHARED SECTION STYLES ───────────────── */
+    section { padding:6rem 1.5rem; }
+    .container { max-width:1200px; margin:0 auto; }
+
+    .sec-label {
+      font-size:0.62rem; letter-spacing:0.32em;
+      text-transform:uppercase; color:var(--gold);
+      margin-bottom:0.9rem;
+    }
+    .sec-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2rem,5vw,3.6rem);
+      font-weight:300; line-height:1.15;
+      margin-bottom:1.4rem;
+    }
+    .sec-sub {
+      font-size:0.9rem; color:var(--text-muted);
+      max-width:580px; line-height:1.85;
+    }
+    .gold-divider {
+      width:56px; height:1px;
+      background:linear-gradient(to right,var(--gold),transparent);
+      margin:1.8rem 0;
+    }
+
+    /* ── INCLUDED FEATURES ───────────────────── */
+    .sec-included {
+      background:var(--bg-2);
+      position:relative;
+    }
+    .sec-included::before {
+      content:''; position:absolute;
+      top:0;left:0;right:0; height:1px;
+      background:linear-gradient(to right,transparent,var(--gold),transparent);
+    }
+
+    .features-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+      gap:1.2rem; margin-top:3rem;
+    }
+    .feat-card {
+      background:var(--bg-card);
+      border:1px solid var(--gold-border);
+      border-radius:14px;
+      padding:1.6rem 1.5rem;
+      display:flex; align-items:flex-start; gap:1rem;
+      transition:border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .feat-card:hover {
+      border-color:rgba(200,168,75,0.38);
+      transform:translateY(-3px);
+      box-shadow:0 12px 40px rgba(0,0,0,0.35);
+    }
+    .feat-icon {
+      min-width:40px; width:40px; height:40px;
+      background:var(--gold-muted);
+      border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--gold);
+    }
+    .feat-icon svg { width:19px; height:19px; }
+    .feat-text h3 { font-size:0.86rem; font-weight:500; margin-bottom:0.3rem; }
+    .feat-text p  { font-size:0.75rem; color:var(--text-muted); line-height:1.65; }
+
+    /* ── CUSTOMISATIONS ──────────────────────── */
+    .sec-custom { position:relative; }
+    .sec-custom::before {
+      content:''; position:absolute;
+      top:0;left:0;right:0; height:1px;
+      background:linear-gradient(to right,transparent,var(--gold),transparent);
+    }
+
+    .custom-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+      gap:1.5rem; margin-top:3rem;
+    }
+    @media(max-width:760px){ .custom-grid{ grid-template-columns:1fr; } }
+
+    .cust-card {
+      background:var(--bg-card);
+      border:1px solid var(--gold-border);
+      border-radius:18px;
+      padding:2rem 2rem 1.6rem;
+      position:relative; overflow:hidden;
+      transition:all 0.38s;
+    }
+    .cust-card::after {
+      content:'';
+      position:absolute; inset:0;
+      background:linear-gradient(135deg,rgba(200,168,75,0.06) 0%,transparent 55%);
+      opacity:0; transition:opacity 0.38s;
+    }
+    .cust-card:hover {
+      border-color:rgba(200,168,75,0.42);
+      transform:translateY(-5px);
+      box-shadow:0 24px 64px rgba(0,0,0,0.45), 0 0 0 1px rgba(200,168,75,0.09);
+    }
+    .cust-card:hover::after { opacity:1; }
+
+    .cust-num {
+      position:absolute; top:1.2rem; right:1.8rem;
+      font-family:'Cormorant Garamond',serif;
+      font-size:5rem; font-weight:300;
+      color:rgba(200,168,75,0.06); line-height:1;
+      pointer-events:none; user-select:none;
+    }
+
+    .cust-icon-wrap {
+      width:54px; height:54px;
+      background:linear-gradient(135deg,rgba(200,168,75,0.14),rgba(200,168,75,0.04));
+      border:1px solid rgba(200,168,75,0.22);
+      border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--gold); margin-bottom:1.4rem;
+      position:relative; z-index:1;
+    }
+    .cust-icon-wrap svg { width:26px; height:26px; }
+
+    .cust-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.35rem; font-weight:500;
+      margin-bottom:0.7rem; color:var(--text);
+      position:relative; z-index:1;
+    }
+    .cust-desc {
+      font-size:0.8rem; color:var(--text-muted);
+      line-height:1.78; margin-bottom:1.4rem;
+      position:relative; z-index:1;
+    }
+    .cust-req {
+      display:flex; align-items:flex-start; gap:0.5rem;
+      font-size:0.7rem; color:var(--gold);
+      letter-spacing:0.04em;
+      padding-top:1.2rem;
+      border-top:1px solid rgba(200,168,75,0.13);
+      position:relative; z-index:1;
+      line-height:1.5;
+    }
+    .cust-req svg { width:11px; height:11px; min-width:11px; margin-top:2px; }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background:var(--bg-2);
+      border-top:1px solid var(--gold-border);
+      padding:2.8rem 2rem;
+    }
+    .footer-inner {
+      max-width:1200px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:1.2rem;
+    }
+    .footer-brand {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1rem; color:var(--text-muted);
+    }
+    .footer-brand span { color:var(--gold); }
+    .footer-note {
+      font-size:0.7rem; color:var(--text-muted);
+      text-align:right; line-height:1.7;
+    }
+
+    /* ── FADE-UP ANIMATION ───────────────────── */
+    .fade-up {
+      opacity:0; transform:translateY(28px);
+      transition:opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+    .fade-up.delay-1 { transition-delay:0.1s; }
+    .fade-up.delay-2 { transition-delay:0.18s; }
+    .fade-up.delay-3 { transition-delay:0.26s; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ══════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-logo">
+    <img src="data:image/jpeg;base64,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" alt="Sreedhanya Homes" onerror="this.style.display='none'">
+    <span class="nav-logo-text">Sreedhanya AI</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#included">What's Included</a></li>
+    <li><a href="#customise">Customisations</a></li>
+  </ul>
+  <div class="nav-pill">92 Smart Apartments</div>
+</nav>
+
+
+<!-- ═══ HERO ══════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Home Automation Customisation Guide</div>
+    <h1 class="hero-title">
+      Elevate Your<br>
+      <em>Smart Living</em><br>
+      Experience
+    </h1>
+    <p class="hero-sub">
+      Discover the intelligent automation options built into your Sreedhanya AI
+      apartment — and the curated upgrades available to make your home
+      uniquely yours.
+    </p>
+
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">92</span>
+        <span class="stat-lbl">Smart Apartments</span>
+      </div>
+      <div>
+        <span class="stat-num">10</span>
+        <span class="stat-lbl">Standard Features</span>
+      </div>
+      <div>
+        <span class="stat-num">14</span>
+        <span class="stat-lbl">Upgrade Options</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Explore</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+
+<!-- ═══ INCLUDED FEATURES ═════════════════════════ -->
+<section class="sec-included" id="included">
+  <div class="container">
+
+    <div class="fade-up">
+      <div class="sec-label">Standard Package · Included With Every Apartment</div>
+      <h2 class="sec-title">Your Home, <em style="font-style:italic;color:var(--gold)">Already Smart</em></h2>
+      <div class="gold-divider"></div>
+      <p class="sec-sub">Every Sreedhanya AI apartment is delivered with a comprehensive KNX-based home automation system built in as standard. Here is what comes with your home from day one.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feat-card fade-up delay-1">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>Voice Control</h3>
+          <p>Full Alexa, Siri &amp; Google Assistant control over lighting, fans and curtains throughout the apartment.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-1">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>Panic Button</h3>
+          <p>Dedicated panic button with direct connectivity to building security for immediate response.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-1">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>Gas Leak Detection</h3>
+          <p>Fibaro gas leak detectors with real-time alerts and lobby connectivity for whole-building safety.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-2">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="2" width="18" height="20" rx="2"/>
+            <path d="M9 9l3-3 3 3M9 15l3 3 3-3"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>Lift Calling</h3>
+          <p>Call the elevator directly from your apartment at the touch of a button on the automation app.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-2">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 10l4.553-2.169A1 1 0 0121 8.723v6.554a1 1 0 01-1.447.894L15 14H3a1 1 0 01-1-1V9a1 1 0 011-1h12z"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>Video Door Phone</h3>
+          <p>10-inch Android video door phone with intercom, lobby entry release, and mobile app access.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-2">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2"/>
+            <path d="M12 18h.01"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>Mobile App Control</h3>
+          <p>Complete home control from anywhere in the world via the mobile automation application.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-3">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13M9 18a3 3 0 10-6 0 3 3 0 006 0zM21 16a3 3 0 10-6 0 3 3 0 006 0z"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>4 Dimmable Light Circuits</h3>
+          <p>Four circuits with smooth 0–100% dimming control for perfect ambience in any space.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-3">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>32 Automation Circuits</h3>
+          <p>32 on/off circuits covering all lights, fans and curtain provisions throughout the apartment.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-3">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M7 20.662V19a2 2 0 012-2h6a2 2 0 012 2v1.662"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>Amazon Alexa Device</h3>
+          <p>An Alexa device is provided in each apartment for seamless hands-free voice control.</p>
+        </div>
+      </div>
+
+      <div class="feat-card fade-up delay-3">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+        </div>
+        <div class="feat-text">
+          <h3>Automation DB &amp; UPS</h3>
+          <p>A dedicated Legrand automation distribution board with a V-Guard 650 VA UPS for uninterrupted operation.</p>
+        </div>
+      </div>
+
+    </div><!-- /features-grid -->
+  </div>
+</section>
+
+
+<!-- ═══ CUSTOMISATION OPTIONS ═════════════════════ -->
+<section class="sec-custom" id="customise">
+  <div class="container">
+
+    <div class="fade-up">
+      <div class="sec-label">Premium Upgrades · Available On Request</div>
+      <h2 class="sec-title">Personalise <em style="font-style:italic;color:var(--gold)">Every Corner</em></h2>
+      <div class="gold-divider"></div>
+      <p class="sec-sub">Beyond the standard package, a curated range of upgrades lets you tailor your apartment's smart systems to perfectly match your lifestyle and interior design vision. Contact your Sreedhanya representative to get started.</p>
+    </div>
+
+    <div class="custom-grid">
+
+      <!-- 1 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">01</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Switchboard Repositioning</h3>
+        <p class="cust-desc">Relocate any switchboard in a room to suit your interior layout. Ideal when redesigning a bedroom — for example, shifting the headboard position. KNX and CAT6 cables are re-routed to the new location and WAGO connectors are used to join the KNX cable at entry points.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Extra KNX cable (₹92/m) · CAT6 cable (₹30/m) · WAGO connectors (₹150 each)
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">02</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21h6M12 3a6 6 0 016 6c0 2.22-1.21 4.16-3 5.2V17H9v-2.8C7.21 13.16 6 11.22 6 9a6 6 0 016-6z"/>
+            <path d="M19 3l2 2M21 7h2M19 11l2 2"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Extra Light &amp; Fan Circuits</h3>
+        <p class="cust-desc">Bring additional lights or fans on to automation, considered room by room. Up to 3 extra on/off circuits can be added per room — perfect if your interior design introduces more lighting points or ceiling fans than the standard build.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Letour 3-channel ON/OFF output + 6-channel binary input module (per room)
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">03</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Geyser Automation</h3>
+        <p class="cust-desc">Schedule your geyser or switch it on remotely before you arrive home — so hot water is always ready when you need it. Perfect for apartments where the geyser is not in the standard automation scope.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Letour 3-channel ON/OFF module + electric contactor to safeguard the actuator
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">04</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h20M12 2v20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">AC Control on Automation</h3>
+        <p class="cust-desc">Integrate your air conditioning into the home automation app — mirroring the full remote control. Switch your AC on before you reach home, set temperatures and schedules remotely. Works with most high-wall split AC units.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          AC control unit (per indoor unit to be integrated)
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">05</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+            <circle cx="18.5" cy="9.5" r="2.5"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Door Magnetic Sensor</h3>
+        <p class="cust-desc">Place a sensor on the main entrance door or any balcony door. You'll receive a notification every time the door is opened — ideal for NRI owners who want to monitor their apartment from abroad.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Fibaro wireless door magnetic sensor (per door)
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">06</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M9 21V9M15 21V9"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Curtain Motor &amp; Track</h3>
+        <p class="cust-desc">Provision for curtain automation is already installed in all rooms. Adding a motorised curtain track lets you schedule curtains to open at sunrise and close at sunset — or control them from anywhere via the app.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Curtain motor + track per window · KNX cable from nearest switchboard to curtain position
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">07</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Extra Dimming Circuits</h3>
+        <p class="cust-desc">Add smooth dimming control to more lights in a specific room — up to 2 extra dimming circuits per room. Note: lights connected to dimming circuits must be dimmable and have compatible dimmable drivers (supplied by your lighting vendor).</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Letour 2-channel analog (1–10V) inbox dimmer (per room)
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">08</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V12m0 0C12 7 7 4 7 4s1 5-2 8M12 12c0-5 5-8 5-8s-1 5 2 8"/>
+            <path d="M5 22h14"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Irrigation Module</h3>
+        <p class="cust-desc">Keep vertical gardens and potted plants watered automatically — even when you are away. The system controls solenoid valves on a schedule to ensure your plants are always cared for. Plumbing pipes for the irrigation system are in the contractor's scope.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Letour 3-channel ON/OFF module + KNX cable from nearest switchboard to solenoid valves
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">09</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">CCTV Camera</h3>
+        <p class="cust-desc">Monitor your living area from anywhere with a Wi-Fi CCTV camera in the main living space. A practical addition for those who travel frequently or owners who are away from the property — see who enters or leaves at any time.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Wi-Fi CCTV camera + memory card
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">10</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0"/>
+            <circle cx="12" cy="20" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Wi-Fi Access Point</h3>
+        <p class="cust-desc">Ensure seamless, strong Wi-Fi coverage in every corner of your apartment. A highly recommended upgrade for those who work from home or rely on stable connectivity for smart devices and streaming.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          4-channel PoE switch + wireless access point
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">11</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="5" height="5" rx="1"/>
+            <rect x="9.5" y="2" width="5" height="5" rx="1"/>
+            <rect x="17" y="2" width="5" height="5" rx="1"/>
+            <rect x="2" y="9.5" width="5" height="5" rx="1"/>
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+            <rect x="17" y="9.5" width="5" height="5" rx="1"/>
+            <rect x="2" y="17" width="5" height="5" rx="1"/>
+            <rect x="9.5" y="17" width="5" height="5" rx="1"/>
+            <rect x="17" y="17" width="5" height="5" rx="1"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Customised Automation Keypads</h3>
+        <p class="cust-desc">Replace traditional mechanical switchboards with premium automation keypads that complement your interiors. Available in metal or glass finishes with your choice of collar colour and number of buttons — with intuitive icons for effortless daily use.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Automation keypad (style &amp; finish selected per room by the client)
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">12</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Multi-Room Audio System</h3>
+        <p class="cust-desc">Turn every room into an audio zone. Play the same track throughout your home or different music in each room simultaneously via AirPlay or Spotify. A dream addition for music lovers and entertainers.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Zone amplifier + in-ceiling/in-wall speakers per room. Speaker cabling in electrical contractor's scope.
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">13</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Audio &amp; Video Integration</h3>
+        <p class="cust-desc">Control your smart TV and soundbar directly from the home automation app — no more hunting for remotes. Go further with scenes, e.g. a "Movie Night" scene that dims the lights, closes the curtains, switches on the AC, TV and soundbar all at once.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Audio/video control module (per device grouping to be integrated)
+        </div>
+      </div>
+
+      <!-- 14 -->
+      <div class="cust-card fade-up">
+        <div class="cust-num">14</div>
+        <div class="cust-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <h3 class="cust-title">Custom Scene Creation</h3>
+        <p class="cust-desc">Would you like to update your app's user interface or have bespoke automation scenes created — such as a "Good Morning" or "Away from Home" routine? Our team can build and program these exactly to your specification.</p>
+        <div class="cust-req">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Service charge: ₹2,500 per session of changes
+        </div>
+      </div>
+
+    </div><!-- /custom-grid -->
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      Managed by <span>A+BC Solutions</span> &nbsp;·&nbsp; Commissioned by <span>Sreedhanya Homes</span>
+    </div>
+    <div class="footer-note">
+      For customisation requests, please contact your Sreedhanya Homes representative.<br>
+      All material prices exclude labour charges. Prices are indicative and subject to change.
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Sticky nav shrink
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
